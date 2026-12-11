@@ -3,6 +3,8 @@
 Gotowce pod laboratorium [Zestawy, refleksja](https://csharp.mini.pw.edu.pl/pl/labs/07.assembly-reflection/)
 i wykłady [08. Refleksja](https://csharp.mini.pw.edu.pl/pl/lectures/08.reflection/reflection/).
 
+Wejdź w temat, skopiuj kod ikoną w rogu bloku i wklej do projektu.
+
 ## Czego potrzebujesz?
 
 ### [TypeCrafter](docs/typecrafter.md)
@@ -52,17 +54,6 @@ i wykłady [08. Refleksja](https://csharp.mini.pw.edu.pl/pl/lectures/08.reflecti
 - [Załaduj pluginy z DLL](docs/assembly.md#załaduj-pluginy-z-dll)
 - [Zasób wbudowany w assembly](docs/assembly.md#zasób-wbudowany-w-assembly)
 - [Tłumaczenia z .resx](docs/assembly.md#tłumaczenia-z-resx)
-
-## Instalacja
-
-**Rider:** skopiuj `rider/reflection.sln.DotSettings` obok pliku rozwiązania i nazwij go tak jak rozwiązanie,
-np. `Lab.sln` → `Lab.sln.DotSettings` (dla `.slnx`: `Lab.slnx.DotSettings`), po czym otwórz rozwiązanie ponownie.
-Jeśli plik o tej nazwie już istnieje, zaimportuj szablony przez *Settings → Editor → Live Templates*.
-
-**VS Code:** skopiuj `vscode/reflection.code-snippets` do katalogu `.vscode/` projektu.
-
-W edytorze wpisz `tc`, `mt`, `sa`, `rf` albo `attr` i wybierz snippet z listy po opisie. Brakujące `using` dodasz przez `Alt+Enter` (Rider)
-lub `Ctrl+.` (VS Code). Snippety z nagłówkami typów (całe klasy) wklejaj do pustego pliku.
 
 ## Ściąga csproj
 
