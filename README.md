@@ -3,10 +3,7 @@
 Gotowce pod laboratorium [Zestawy, refleksja](https://csharp.mini.pw.edu.pl/pl/labs/07.assembly-reflection/)
 i wykłady [08. Refleksja](https://csharp.mini.pw.edu.pl/pl/lectures/08.reflection/reflection/).
 
-## Szukanie
-
-- na GitHubie: `Ctrl+F` po [indeksie](#indeks) (opis i słowa kluczowe),
-- w terminalu: `./szukaj.py plugin unload` (lista), `./szukaj.py rfalc` (kod).
+Szukanie: `Ctrl+F` po [indeksie](#indeks).
 
 ## Instalacja
 
@@ -29,15 +26,6 @@ lub `Ctrl+.` (VS Code). Snippety z nagłówkami typów (np. `rfalc`, `mtrunner`)
 ```
 
 Plugin, który ma zależności, potrzebuje w swoim csproj `<EnableDynamicLoading>true</EnableDynamicLoading>`.
-
-## Rozwijanie
-
-Każdy snippet to plik w `src/`: nagłówek `@desc`, `@tags`, `@vars`, `@req`, a kod między `@begin` i `@end`.
-
-```sh
-cd src && dotnet run   # kompilacja i testy
-./build.py             # README.md, szablony Ridera i VS Code
-```
 
 ## Indeks
 
@@ -95,7 +83,7 @@ cd src && dotnet run   # kompilacja i testy
 
 ### mtassert
 
-MiniTest: AssertionException i klasa Assert
+Asercje do testów. Każda nieudana rzuca `AssertionException`, a runner liczy taki test jako `FAILED`.
 
 ```csharp
 public class AssertionException(string message) : Exception(message);
@@ -140,7 +128,7 @@ public static class Assert
 
 ### mtattrs
 
-MiniTest: komplet atrybutów testowych
+Atrybuty, którymi oznacza się klasy i metody testowe. Same nic nie robią, odczytuje je runner (`mtrunner`). `DataRow` można nałożyć wiele razy, a opis podaje się jako `Description = "..."`.
 
 ```csharp
 [AttributeUsage(AttributeTargets.Class)]
@@ -179,7 +167,7 @@ public sealed class DescriptionAttribute(string description) : Attribute
 
 ### mtmain
 
-MiniTest: Main runnera, ładuje DLL z args w osobnych kontekstach
+Część `Main`: dla każdej ścieżki z `args` ładuje DLL do osobnego kontekstu, uruchamia testy i zwalnia kontekst. Assembly z atrybutami jest współdzielone, inaczej runner nie znalazłby żadnego testu.
 
 Wymaga: [`rfalc`](#rfalc), [`mtrunner`](#mtrunner)
 
@@ -203,7 +191,7 @@ foreach (string path in args.Select(a => Path.GetFullPath(a)))
 
 ### mtrunner
 
-MiniTest: runner (wykrywanie, priorytety, DataRow, Before/After, kolory, podsumowania)
+Szuka w assembly klas z `[TestClass]`, sortuje testy po `Priority`, potem po nazwie, i uruchamia każdy z `BeforeEach` i `AfterEach`. Każdy `DataRow` to osobny test. Złe konfiguracje pomija z ostrzeżeniem.
 
 Wymaga: [`mtattrs`](#mtattrs), [`rfalc`](#rfalc)
 
@@ -305,7 +293,7 @@ public static class TestRunner
 
 ### saattr
 
-SharpArgs: atrybuty Flag i Option
+Atrybuty opisujące argumenty linii poleceń: `Flag` to przełącznik (`-v`), `Option` to argument z wartością (`-c 3`).
 
 ```csharp
 [AttributeUsage(AttributeTargets.Property)]
@@ -333,7 +321,7 @@ public sealed class OptionAttribute(string id, char @short) : Attribute
 
 ### saparse
 
-SharpArgs: parser args -&gt; model (-s / --long, flagi, opcje, Default, Required, błędy)
+Zamienia `args` na obiekt modelu. Zwraca model i listę błędów: nieznany argument, zła wartość, brak wymaganej opcji. Używa wartości `Default`.
 
 Wymaga: [`saattr`](#saattr), [`rfparse`](#rfparse)
 
@@ -390,7 +378,7 @@ public static class ArgsParser
 
 ### sascan
 
-Skan assembly: zwaliduj każdy typ pochodny i zbierz błędy w AggregateException
+Waliduje wszystkie klasy w assembly dziedziczące po `SharpOptions`. Nie przerywa na pierwszym błędzie, tylko zbiera je w `AggregateException`.
 
 Wymaga: [`savalidate`](#savalidate)
 
@@ -419,7 +407,7 @@ public static class AssemblyValidator
 
 ### savalidate
 
-SharpArgs: walidacja modelu (typy flag/opcji, duplikaty krótkich form)
+Sprawdza model: flagi muszą być `bool`, opcje `string` albo `IParsable<>`, a krótkie formy nie mogą się powtarzać. Rzuca pierwszy znaleziony błąd.
 
 Wymaga: [`saattr`](#saattr)
 
@@ -462,7 +450,7 @@ public static class ModelValidator
 
 ### tccraft
 
-TypeCrafter: CraftInstance&lt;T&gt;() buduje obiekt z danych z konsoli (rekurencyjnie)
+Tworzy obiekt `T` i wypełnia jego publiczne właściwości. Stringi i typy z `TryParse` czyta z konsoli, a dla pozostałych wywołuje sam siebie przez `MakeGenericMethod`. Błędne dane kończą się `ParseException`, brak konstruktora bezparametrowego `InvalidOperationException`.
 
 Wymaga: [`rfparse`](#rfparse)
 
@@ -508,7 +496,7 @@ public static class TypeCrafter
 
 ### rfattrtypes
 
-Klasy oznaczone atrybutem + ich metody z atrybutem
+Znajduje klasy z danym atrybutem, a w nich publiczne metody instancyjne z drugim atrybutem.
 
 Do podmiany: `ClassMarkAttribute`, `MethodMarkAttribute`
 
@@ -529,7 +517,7 @@ foreach (Type type in classes)
 
 ### rfcreate
 
-Tworzenie obiektu: konstruktor bezparametrowy lub z argumentami
+Dwa sposoby tworzenia obiektu: `Activator.CreateInstance` dla konstruktora bezparametrowego i `ConstructorInfo.Invoke` dla konstruktora z argumentami.
 
 Do podmiany: `MyType`
 
@@ -548,7 +536,7 @@ object second = ctor.Invoke([1, "name"]);
 
 ### rfdelegate
 
-Szybkie wywołania: MethodInfo -&gt; delegat (sprawdza też sygnaturę)
+Zamienia metody statyczne bez parametrów na delegaty `Action` i mierzy ich czas. Metody o innej sygnaturze pomija. Delegat jest dużo szybszy niż `Invoke`.
 
 Do podmiany: `MyHost`
 
@@ -571,7 +559,7 @@ foreach (MethodInfo method in typeof(MyHost).GetMethods(BindingFlags.Public | Bi
 
 ### rfdump
 
-Wypisanie wszystkich składowych typu (także prywatnych i statycznych)
+Wypisuje klasę bazową, interfejsy, pola, właściwości, konstruktory i metody typu, także prywatne i statyczne. Bez składowych dziedziczonych (`DeclaredOnly`).
 
 ```csharp
 using System.Reflection;
@@ -599,7 +587,7 @@ public static void Dump(Type type)
 
 ### rfgeneric
 
-Typy i metody generyczne: MakeGenericType, MakeGenericMethod
+Domyka typ generyczny (`Dictionary<,>` na `Dictionary<string, int>`) i wywołuje metodę generyczną z typem znanym dopiero w czasie działania.
 
 Do podmiany: `GenericMethod`, `Host`
 
@@ -617,7 +605,7 @@ object? result = typeof(Host).GetMethod(nameof(Host.GenericMethod))!
 
 ### rfimpl
 
-Czy typ implementuje interfejs generyczny (np. IParsable&lt;&gt;)
+Sprawdza, czy typ implementuje interfejs generyczny z dowolnym argumentem. Zwykłe `IsAssignableFrom` nie działa dla otwartego `IParsable<>`.
 
 ```csharp
 public static bool Implements(Type type, Type openInterface) =>
@@ -628,7 +616,7 @@ public static bool Implements(Type type, Type openInterface) =>
 
 ### rfinvoke
 
-Invoke z rozpakowaniem TargetInvocationException (i obsługą metod async)
+`Invoke` opakowuje wyjątki w `TargetInvocationException`. Ta metoda wypisuje właściwy wyjątek i czeka na metody `async` zwracające `Task`.
 
 ```csharp
 using System.Reflection;
@@ -653,7 +641,7 @@ public static object? SafeInvoke(MethodInfo method, object? target, params objec
 
 ### rfparse
 
-Konwersja stringa na dowolny typ przez statyczne TryParse (out + MakeByRefType)
+Zamienia tekst na wartość dowolnego typu: string, enum, nullable i wszystko ze statycznym `TryParse`. Zwraca `false`, gdy tekst jest niepoprawny.
 
 ```csharp
 using System.Reflection;
@@ -686,7 +674,7 @@ public static class Parsing
 
 ### rfprivate
 
-Odczyt i zapis prywatnego pola, wywołanie prywatnej metody
+Czyta i ustawia prywatne pole oraz wywołuje prywatną metodę. Bez `BindingFlags.NonPublic | Instance` zwróciłoby `null`.
 
 Do podmiany: `_field`, `PrivateMethod`
 
@@ -707,7 +695,7 @@ object? result = method.Invoke(obj, null);
 
 ### rfprops
 
-Właściwości z atrybutem: odczyt atrybutu, typu i wartości
+Przechodzi po właściwościach obiektu i dla oznaczonych atrybutem wypisuje typ, nazwę i wartość.
 
 Do podmiany: `MyPropAttribute`
 
@@ -726,7 +714,7 @@ foreach (PropertyInfo prop in obj.GetType().GetProperties())
 
 ### rftypes
 
-Wszystkie konkretne typy w assembly dziedziczące po / implementujące bazę
+Zwraca konkretne klasy z bieżącego assembly dziedziczące po typie bazowym lub implementujące go.
 
 Do podmiany: `BaseType`
 
@@ -743,7 +731,7 @@ Type[] types = Assembly.GetExecutingAssembly().GetTypes()
 
 ### rfunsafe
 
-UnsafeAccessor: dostęp do prywatnego pola bez refleksji (.NET 8+)
+Deklaracja dająca bezpośredni dostęp do prywatnego pola, bez kosztu refleksji. Nazwa pola musi być znana przy kompilacji. Użycie: `SecretRef(obj) = "x";`.
 
 Do podmiany: `TargetType`, `_secret`
 
@@ -758,7 +746,7 @@ public static extern ref string SecretRef(TargetType target);
 
 ### attr
 
-Własny atrybut: AttributeUsage, parametr pozycyjny i nazwany
+Deklaracja własnego atrybutu: gdzie można go nałożyć, czy wielokrotnie i czy jest dziedziczony. `name` to parametr pozycyjny, `Description` nazwany.
 
 Do podmiany: `MyInfoAttribute`
 
@@ -776,7 +764,7 @@ public sealed class MyInfoAttribute(string name) : Attribute
 
 ### attrcaller
 
-Caller Info i CallerArgumentExpression: log błędu i Assert z treścią warunku
+`Log` sam dostaje nazwę metody, plik i linię wywołania. `Assert` dostaje treść warunku jako tekst. Wartości wstawia kompilator.
 
 ```csharp
 using System.Runtime.CompilerServices;
@@ -798,7 +786,7 @@ public static void Assert(bool condition,
 
 ### attrgeneric
 
-Generyczny atrybut walidatora (C# 11) i jego użycie przez refleksję
+Atrybut z typem walidatora, np. `[Validator<EmailValidator>]`. `InvalidProperties` zwraca nazwy właściwości, które nie przeszły walidacji.
 
 Do podmiany: `ValidatorAttribute`, `IValidator`
 
@@ -832,7 +820,7 @@ public static class Validation
 
 ### attrget
 
-Odczyt atrybutów (jeden i wiele) z typu, metody, assembly
+Sprawdza, czy atrybut jest nałożony, i odczytuje wszystkie jego wystąpienia z typu lub z assembly.
 
 Do podmiany: `TagAttribute`, `Tagged`
 
@@ -848,7 +836,7 @@ IEnumerable<TagAttribute> fromAssembly = Assembly.GetExecutingAssembly().GetCust
 
 ### rfalc
 
-Własny zwalnialny AssemblyLoadContext z resolverem zależności (pluginy, runner testów)
+Kontekst do ładowania pluginów, który można zwolnić przez `Unload`. Zależności szuka obok DLL pluginu. Nazwy z `shared` bierze z kontekstu domyślnego, żeby host i plugin widziały ten sam interfejs.
 
 Do podmiany: `PluginLoadContext`
 
@@ -882,7 +870,7 @@ public sealed class PluginLoadContext : AssemblyLoadContext
 
 ### rfasm
 
-Pobranie assembly: bieżące, startowe, z typu, z pliku
+Różne sposoby zdobycia `Assembly` i wypisanie jego publicznych typów.
 
 ```csharp
 using System.Reflection;
@@ -900,7 +888,7 @@ foreach (Type type in fromFile.GetExportedTypes())
 
 ### rfplugins
 
-Pętla po ścieżkach DLL z args: załaduj, znajdź implementacje interfejsu, wywołaj, Unload
+Dla każdej ścieżki z `args` ładuje DLL, tworzy klasy implementujące interfejs i wywołuje je. Brakujące pliki pomija.
 
 Wymaga: [`rfalc`](#rfalc)
 
@@ -939,7 +927,7 @@ foreach (string arg in args)
 
 ### rfresource
 
-Odczyt zasobu osadzonego (EmbeddedResource) jako tekst
+Czyta plik wbudowany w assembly. Szuka po końcówce nazwy, więc nie trzeba znać przestrzeni nazw.
 
 Do podmiany: `lorem`
 
@@ -957,7 +945,7 @@ string content = reader.ReadToEnd();
 
 ### rfresx
 
-Tłumaczenia z plików .resx przez ResourceManager i CurrentUICulture
+Pobiera teksty w wybranym języku z plików `Resources.resx`, `Resources.pl.resx` itd.
 
 Do podmiany: `MyApp`
 
