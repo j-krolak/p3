@@ -7,63 +7,51 @@ i wykłady [08. Refleksja](https://csharp.mini.pw.edu.pl/pl/lectures/08.reflecti
 
 ### [TypeCrafter](docs/typecrafter.md)
 
-| Do czego | Skrót |
-|---|---|
-| Zbuduj obiekt z danych z konsoli | [`tccraft`](docs/typecrafter.md#tccraft) |
-| Zamień tekst na dowolny typ | [`rfparse`](docs/typecrafter.md#rfparse) |
+- [Zbuduj obiekt z danych z konsoli](docs/typecrafter.md#zbuduj-obiekt-z-danych-z-konsoli)
+- [Zamień tekst na dowolny typ](docs/typecrafter.md#zamień-tekst-na-dowolny-typ)
 
 ### [MiniTest](docs/minitest.md)
 
-| Do czego | Skrót |
-|---|---|
-| Atrybuty testowe | [`mtattrs`](docs/minitest.md#mtattrs) |
-| Klasa Assert | [`mtassert`](docs/minitest.md#mtassert) |
-| Runner testów | [`mtrunner`](docs/minitest.md#mtrunner) |
-| Main: ładowanie DLL z testami | [`mtmain`](docs/minitest.md#mtmain) |
+- [Atrybuty testowe](docs/minitest.md#atrybuty-testowe)
+- [Klasa Assert](docs/minitest.md#klasa-assert)
+- [Runner testów](docs/minitest.md#runner-testów)
+- [Main: ładowanie DLL z testami](docs/minitest.md#main-ładowanie-dll-z-testami)
 
 ### [SharpArgs](docs/sharpargs.md)
 
-| Do czego | Skrót |
-|---|---|
-| Atrybuty Flag i Option | [`saattr`](docs/sharpargs.md#saattr) |
-| Walidacja modelu | [`savalidate`](docs/sharpargs.md#savalidate) |
-| Walidacja wszystkich modeli w assembly | [`sascan`](docs/sharpargs.md#sascan) |
-| Parser argumentów | [`saparse`](docs/sharpargs.md#saparse) |
+- [Atrybuty Flag i Option](docs/sharpargs.md#atrybuty-flag-i-option)
+- [Walidacja modelu](docs/sharpargs.md#walidacja-modelu)
+- [Walidacja wszystkich modeli w assembly](docs/sharpargs.md#walidacja-wszystkich-modeli-w-assembly)
+- [Parser argumentów](docs/sharpargs.md#parser-argumentów)
 
 ### [Refleksja](docs/refleksja.md)
 
-| Do czego | Skrót |
-|---|---|
-| Znajdź klasy dziedziczące lub implementujące | [`rftypes`](docs/refleksja.md#rftypes) |
-| Znajdź klasy i metody z atrybutem | [`rfattrtypes`](docs/refleksja.md#rfattrtypes) |
-| Właściwości z atrybutem | [`rfprops`](docs/refleksja.md#rfprops) |
-| Wypisz wszystko o typie | [`rfdump`](docs/refleksja.md#rfdump) |
-| Utwórz obiekt | [`rfcreate`](docs/refleksja.md#rfcreate) |
-| Prywatne pola i metody | [`rfprivate`](docs/refleksja.md#rfprivate) |
-| Prywatne pole bez refleksji | [`rfunsafe`](docs/refleksja.md#rfunsafe) |
-| Typy i metody generyczne | [`rfgeneric`](docs/refleksja.md#rfgeneric) |
-| Czy typ implementuje interfejs generyczny | [`rfimpl`](docs/refleksja.md#rfimpl) |
-| Wywołaj metodę i złap wyjątek | [`rfinvoke`](docs/refleksja.md#rfinvoke) |
-| Metoda jako delegat, pomiar czasu | [`rfdelegate`](docs/refleksja.md#rfdelegate) |
+- [Znajdź klasy dziedziczące lub implementujące](docs/refleksja.md#znajdź-klasy-dziedziczące-lub-implementujące)
+- [Znajdź klasy i metody z atrybutem](docs/refleksja.md#znajdź-klasy-i-metody-z-atrybutem)
+- [Właściwości z atrybutem](docs/refleksja.md#właściwości-z-atrybutem)
+- [Wypisz wszystko o typie](docs/refleksja.md#wypisz-wszystko-o-typie)
+- [Utwórz obiekt](docs/refleksja.md#utwórz-obiekt)
+- [Prywatne pola i metody](docs/refleksja.md#prywatne-pola-i-metody)
+- [Prywatne pole bez refleksji](docs/refleksja.md#prywatne-pole-bez-refleksji)
+- [Typy i metody generyczne](docs/refleksja.md#typy-i-metody-generyczne)
+- [Czy typ implementuje interfejs generyczny](docs/refleksja.md#czy-typ-implementuje-interfejs-generyczny)
+- [Wywołaj metodę i złap wyjątek](docs/refleksja.md#wywołaj-metodę-i-złap-wyjątek)
+- [Metoda jako delegat, pomiar czasu](docs/refleksja.md#metoda-jako-delegat-pomiar-czasu)
 
 ### [Atrybuty](docs/atrybuty.md)
 
-| Do czego | Skrót |
-|---|---|
-| Własny atrybut | [`attr`](docs/atrybuty.md#attr) |
-| Odczyt atrybutów | [`attrget`](docs/atrybuty.md#attrget) |
-| Atrybut generyczny (walidator) | [`attrgeneric`](docs/atrybuty.md#attrgeneric) |
-| Skąd wywołano, treść warunku | [`attrcaller`](docs/atrybuty.md#attrcaller) |
+- [Własny atrybut](docs/atrybuty.md#własny-atrybut)
+- [Odczyt atrybutów](docs/atrybuty.md#odczyt-atrybutów)
+- [Atrybut generyczny (walidator)](docs/atrybuty.md#atrybut-generyczny-walidator)
+- [Skąd wywołano, treść warunku](docs/atrybuty.md#skąd-wywołano-treść-warunku)
 
 ### [Assembly i pluginy](docs/assembly.md)
 
-| Do czego | Skrót |
-|---|---|
-| Pobierz assembly | [`rfasm`](docs/assembly.md#rfasm) |
-| Własny AssemblyLoadContext | [`rfalc`](docs/assembly.md#rfalc) |
-| Załaduj pluginy z DLL | [`rfplugins`](docs/assembly.md#rfplugins) |
-| Zasób wbudowany w assembly | [`rfresource`](docs/assembly.md#rfresource) |
-| Tłumaczenia z .resx | [`rfresx`](docs/assembly.md#rfresx) |
+- [Pobierz assembly](docs/assembly.md#pobierz-assembly)
+- [Własny AssemblyLoadContext](docs/assembly.md#własny-assemblyloadcontext)
+- [Załaduj pluginy z DLL](docs/assembly.md#załaduj-pluginy-z-dll)
+- [Zasób wbudowany w assembly](docs/assembly.md#zasób-wbudowany-w-assembly)
+- [Tłumaczenia z .resx](docs/assembly.md#tłumaczenia-z-resx)
 
 ## Instalacja
 
@@ -73,8 +61,8 @@ Jeśli plik o tej nazwie już istnieje, zaimportuj szablony przez *Settings → 
 
 **VS Code:** skopiuj `vscode/reflection.code-snippets` do katalogu `.vscode/` projektu.
 
-W edytorze wpisz skrót (np. `rfalc`) i naciśnij `Tab`. Brakujące `using` dodasz przez `Alt+Enter` (Rider)
-lub `Ctrl+.` (VS Code). Snippety z nagłówkami typów (np. `rfalc`, `mtrunner`) wklejaj do pustego pliku.
+W edytorze wpisz `tc`, `mt`, `sa`, `rf` albo `attr` i wybierz snippet z listy po opisie. Brakujące `using` dodasz przez `Alt+Enter` (Rider)
+lub `Ctrl+.` (VS Code). Snippety z nagłówkami typów (całe klasy) wklejaj do pustego pliku.
 
 ## Ściąga csproj
 

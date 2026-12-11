@@ -2,18 +2,16 @@
 
 [← spis](../README.md)
 
-| Skrót | Do czego |
-|---|---|
-| [`mtattrs`](#mtattrs) | Atrybuty testowe |
-| [`mtassert`](#mtassert) | Klasa Assert |
-| [`mtrunner`](#mtrunner) | Runner testów |
-| [`mtmain`](#mtmain) | Main: ładowanie DLL z testami |
+- [Atrybuty testowe](#atrybuty-testowe)
+- [Klasa Assert](#klasa-assert)
+- [Runner testów](#runner-testów)
+- [Main: ładowanie DLL z testami](#main-ładowanie-dll-z-testami)
 
 ---
 
-## mtattrs
+## Atrybuty testowe
 
-**Atrybuty testowe.** Atrybuty, którymi oznacza się klasy i metody testowe. Same nic nie robią, odczytuje je runner (`mtrunner`). `DataRow` można nałożyć wiele razy, a opis podaje się jako `Description = "..."`.
+Atrybuty, którymi oznacza się klasy i metody testowe. Same nic nie robią, odczytuje je runner. `DataRow` można nałożyć wiele razy, a opis podaje się jako `Description = "..."`.
 
 ```csharp
 [AttributeUsage(AttributeTargets.Class)]
@@ -50,9 +48,9 @@ public sealed class DescriptionAttribute(string description) : Attribute
 
 ---
 
-## mtassert
+## Klasa Assert
 
-**Klasa Assert.** Asercje do testów. Każda nieudana rzuca `AssertionException`, a runner liczy taki test jako `FAILED`.
+Asercje do testów. Każda nieudana rzuca `AssertionException`, a runner liczy taki test jako `FAILED`.
 
 ```csharp
 public class AssertionException(string message) : Exception(message);
@@ -95,11 +93,11 @@ public static class Assert
 
 ---
 
-## mtrunner
+## Runner testów
 
-**Runner testów.** Szuka w assembly klas z `[TestClass]`, sortuje testy po `Priority`, potem po nazwie, i uruchamia każdy z `BeforeEach` i `AfterEach`. Każdy `DataRow` to osobny test. Złe konfiguracje pomija z ostrzeżeniem.
+Szuka w assembly klas z `[TestClass]`, sortuje testy po `Priority`, potem po nazwie, i uruchamia każdy z `BeforeEach` i `AfterEach`. Każdy `DataRow` to osobny test. Złe konfiguracje pomija z ostrzeżeniem.
 
-Wymaga: [`mtattrs`](#mtattrs), [`rfalc`](assembly.md#rfalc)
+Wymaga: [Atrybuty testowe](#atrybuty-testowe), [Własny AssemblyLoadContext](assembly.md#własny-assemblyloadcontext)
 
 ```csharp
 
@@ -197,11 +195,11 @@ public static class TestRunner
 
 ---
 
-## mtmain
+## Main: ładowanie DLL z testami
 
-**Main: ładowanie DLL z testami.** Część `Main`: dla każdej ścieżki z `args` ładuje DLL do osobnego kontekstu, uruchamia testy i zwalnia kontekst. Assembly z atrybutami jest współdzielone, inaczej runner nie znalazłby żadnego testu.
+Część `Main`: dla każdej ścieżki z `args` ładuje DLL do osobnego kontekstu, uruchamia testy i zwalnia kontekst. Assembly z atrybutami jest współdzielone, inaczej runner nie znalazłby żadnego testu.
 
-Wymaga: [`rfalc`](assembly.md#rfalc), [`mtrunner`](#mtrunner)
+Wymaga: [Własny AssemblyLoadContext](assembly.md#własny-assemblyloadcontext), [Runner testów](#runner-testów)
 
 ```csharp
 foreach (string path in args.Select(a => Path.GetFullPath(a)))

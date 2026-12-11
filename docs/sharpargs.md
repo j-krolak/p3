@@ -2,18 +2,16 @@
 
 [← spis](../README.md)
 
-| Skrót | Do czego |
-|---|---|
-| [`saattr`](#saattr) | Atrybuty Flag i Option |
-| [`savalidate`](#savalidate) | Walidacja modelu |
-| [`sascan`](#sascan) | Walidacja wszystkich modeli w assembly |
-| [`saparse`](#saparse) | Parser argumentów |
+- [Atrybuty Flag i Option](#atrybuty-flag-i-option)
+- [Walidacja modelu](#walidacja-modelu)
+- [Walidacja wszystkich modeli w assembly](#walidacja-wszystkich-modeli-w-assembly)
+- [Parser argumentów](#parser-argumentów)
 
 ---
 
-## saattr
+## Atrybuty Flag i Option
 
-**Atrybuty Flag i Option.** Atrybuty opisujące argumenty linii poleceń: `Flag` to przełącznik (`-v`), `Option` to argument z wartością (`-c 3`).
+Atrybuty opisujące argumenty linii poleceń: `Flag` to przełącznik (`-v`), `Option` to argument z wartością (`-c 3`).
 
 ```csharp
 [AttributeUsage(AttributeTargets.Property)]
@@ -39,11 +37,11 @@ public sealed class OptionAttribute(string id, char @short) : Attribute
 
 ---
 
-## savalidate
+## Walidacja modelu
 
-**Walidacja modelu.** Sprawdza model: flagi muszą być `bool`, opcje `string` albo `IParsable<>`, a krótkie formy nie mogą się powtarzać. Rzuca pierwszy znaleziony błąd.
+Sprawdza model: flagi muszą być `bool`, opcje `string` albo `IParsable<>`, a krótkie formy nie mogą się powtarzać. Rzuca pierwszy znaleziony błąd.
 
-Wymaga: [`saattr`](#saattr)
+Wymaga: [Atrybuty Flag i Option](#atrybuty-flag-i-option)
 
 ```csharp
 
@@ -82,11 +80,11 @@ public static class ModelValidator
 
 ---
 
-## sascan
+## Walidacja wszystkich modeli w assembly
 
-**Walidacja wszystkich modeli w assembly.** Waliduje wszystkie klasy w assembly dziedziczące po `SharpOptions`. Nie przerywa na pierwszym błędzie, tylko zbiera je w `AggregateException`.
+Waliduje wszystkie klasy w assembly dziedziczące po `SharpOptions`. Nie przerywa na pierwszym błędzie, tylko zbiera je w `AggregateException`.
 
-Wymaga: [`savalidate`](#savalidate)
+Wymaga: [Walidacja modelu](#walidacja-modelu)
 
 Do podmiany: `SharpOptions`
 
@@ -111,11 +109,11 @@ public static class AssemblyValidator
 
 ---
 
-## saparse
+## Parser argumentów
 
-**Parser argumentów.** Zamienia `args` na obiekt modelu. Zwraca model i listę błędów: nieznany argument, zła wartość, brak wymaganej opcji. Używa wartości `Default`.
+Zamienia `args` na obiekt modelu. Zwraca model i listę błędów: nieznany argument, zła wartość, brak wymaganej opcji. Używa wartości `Default`.
 
-Wymaga: [`saattr`](#saattr), [`rfparse`](typecrafter.md#rfparse)
+Wymaga: [Atrybuty Flag i Option](#atrybuty-flag-i-option), [Zamień tekst na dowolny typ](typecrafter.md#zamień-tekst-na-dowolny-typ)
 
 ```csharp
 

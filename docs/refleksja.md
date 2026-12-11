@@ -2,25 +2,23 @@
 
 [← spis](../README.md)
 
-| Skrót | Do czego |
-|---|---|
-| [`rftypes`](#rftypes) | Znajdź klasy dziedziczące lub implementujące |
-| [`rfattrtypes`](#rfattrtypes) | Znajdź klasy i metody z atrybutem |
-| [`rfprops`](#rfprops) | Właściwości z atrybutem |
-| [`rfdump`](#rfdump) | Wypisz wszystko o typie |
-| [`rfcreate`](#rfcreate) | Utwórz obiekt |
-| [`rfprivate`](#rfprivate) | Prywatne pola i metody |
-| [`rfunsafe`](#rfunsafe) | Prywatne pole bez refleksji |
-| [`rfgeneric`](#rfgeneric) | Typy i metody generyczne |
-| [`rfimpl`](#rfimpl) | Czy typ implementuje interfejs generyczny |
-| [`rfinvoke`](#rfinvoke) | Wywołaj metodę i złap wyjątek |
-| [`rfdelegate`](#rfdelegate) | Metoda jako delegat, pomiar czasu |
+- [Znajdź klasy dziedziczące lub implementujące](#znajdź-klasy-dziedziczące-lub-implementujące)
+- [Znajdź klasy i metody z atrybutem](#znajdź-klasy-i-metody-z-atrybutem)
+- [Właściwości z atrybutem](#właściwości-z-atrybutem)
+- [Wypisz wszystko o typie](#wypisz-wszystko-o-typie)
+- [Utwórz obiekt](#utwórz-obiekt)
+- [Prywatne pola i metody](#prywatne-pola-i-metody)
+- [Prywatne pole bez refleksji](#prywatne-pole-bez-refleksji)
+- [Typy i metody generyczne](#typy-i-metody-generyczne)
+- [Czy typ implementuje interfejs generyczny](#czy-typ-implementuje-interfejs-generyczny)
+- [Wywołaj metodę i złap wyjątek](#wywołaj-metodę-i-złap-wyjątek)
+- [Metoda jako delegat, pomiar czasu](#metoda-jako-delegat-pomiar-czasu)
 
 ---
 
-## rftypes
+## Znajdź klasy dziedziczące lub implementujące
 
-**Znajdź klasy dziedziczące lub implementujące.** Zwraca konkretne klasy z bieżącego assembly dziedziczące po typie bazowym lub implementujące go.
+Zwraca konkretne klasy z bieżącego assembly dziedziczące po typie bazowym lub implementujące go.
 
 Do podmiany: `BaseType`
 
@@ -35,9 +33,9 @@ Type[] types = Assembly.GetExecutingAssembly().GetTypes()
 
 ---
 
-## rfattrtypes
+## Znajdź klasy i metody z atrybutem
 
-**Znajdź klasy i metody z atrybutem.** Znajduje klasy z danym atrybutem, a w nich publiczne metody instancyjne z drugim atrybutem.
+Znajduje klasy z danym atrybutem, a w nich publiczne metody instancyjne z drugim atrybutem.
 
 Do podmiany: `ClassMarkAttribute`, `MethodMarkAttribute`
 
@@ -56,9 +54,9 @@ foreach (Type type in classes)
 
 ---
 
-## rfprops
+## Właściwości z atrybutem
 
-**Właściwości z atrybutem.** Przechodzi po właściwościach obiektu i dla oznaczonych atrybutem wypisuje typ, nazwę i wartość.
+Przechodzi po właściwościach obiektu i dla oznaczonych atrybutem wypisuje typ, nazwę i wartość.
 
 Do podmiany: `MyPropAttribute`
 
@@ -75,9 +73,9 @@ foreach (PropertyInfo prop in obj.GetType().GetProperties())
 
 ---
 
-## rfdump
+## Wypisz wszystko o typie
 
-**Wypisz wszystko o typie.** Wypisuje klasę bazową, interfejsy, pola, właściwości, konstruktory i metody typu, także prywatne i statyczne. Bez składowych dziedziczonych (`DeclaredOnly`).
+Wypisuje klasę bazową, interfejsy, pola, właściwości, konstruktory i metody typu, także prywatne i statyczne. Bez składowych dziedziczonych (`DeclaredOnly`).
 
 ```csharp
 using System.Reflection;
@@ -103,9 +101,9 @@ public static void Dump(Type type)
 
 ---
 
-## rfcreate
+## Utwórz obiekt
 
-**Utwórz obiekt.** Dwa sposoby tworzenia obiektu: `Activator.CreateInstance` dla konstruktora bezparametrowego i `ConstructorInfo.Invoke` dla konstruktora z argumentami.
+Dwa sposoby tworzenia obiektu: `Activator.CreateInstance` dla konstruktora bezparametrowego i `ConstructorInfo.Invoke` dla konstruktora z argumentami.
 
 Do podmiany: `MyType`
 
@@ -122,9 +120,9 @@ object second = ctor.Invoke([1, "name"]);
 
 ---
 
-## rfprivate
+## Prywatne pola i metody
 
-**Prywatne pola i metody.** Czyta i ustawia prywatne pole oraz wywołuje prywatną metodę. Bez `BindingFlags.NonPublic | Instance` zwróciłoby `null`.
+Czyta i ustawia prywatne pole oraz wywołuje prywatną metodę. Bez `BindingFlags.NonPublic | Instance` zwróciłoby `null`.
 
 Do podmiany: `_field`, `PrivateMethod`
 
@@ -143,9 +141,9 @@ object? result = method.Invoke(obj, null);
 
 ---
 
-## rfunsafe
+## Prywatne pole bez refleksji
 
-**Prywatne pole bez refleksji.** Deklaracja dająca bezpośredni dostęp do prywatnego pola, bez kosztu refleksji. Nazwa pola musi być znana przy kompilacji. Użycie: `SecretRef(obj) = "x";`.
+Deklaracja dająca bezpośredni dostęp do prywatnego pola, bez kosztu refleksji. Nazwa pola musi być znana przy kompilacji. Użycie: `SecretRef(obj) = "x";`.
 
 Do podmiany: `TargetType`, `_secret`
 
@@ -158,9 +156,9 @@ public static extern ref string SecretRef(TargetType target);
 
 ---
 
-## rfgeneric
+## Typy i metody generyczne
 
-**Typy i metody generyczne.** Domyka typ generyczny (`Dictionary<,>` na `Dictionary<string, int>`) i wywołuje metodę generyczną z typem znanym dopiero w czasie działania.
+Domyka typ generyczny (`Dictionary<,>` na `Dictionary<string, int>`) i wywołuje metodę generyczną z typem znanym dopiero w czasie działania.
 
 Do podmiany: `GenericMethod`, `Host`
 
@@ -176,9 +174,9 @@ object? result = typeof(Host).GetMethod(nameof(Host.GenericMethod))!
 
 ---
 
-## rfimpl
+## Czy typ implementuje interfejs generyczny
 
-**Czy typ implementuje interfejs generyczny.** Sprawdza, czy typ implementuje interfejs generyczny z dowolnym argumentem. Zwykłe `IsAssignableFrom` nie działa dla otwartego `IParsable<>`.
+Sprawdza, czy typ implementuje interfejs generyczny z dowolnym argumentem. Zwykłe `IsAssignableFrom` nie działa dla otwartego `IParsable<>`.
 
 ```csharp
 public static bool Implements(Type type, Type openInterface) =>
@@ -187,9 +185,9 @@ public static bool Implements(Type type, Type openInterface) =>
 
 ---
 
-## rfinvoke
+## Wywołaj metodę i złap wyjątek
 
-**Wywołaj metodę i złap wyjątek.** `Invoke` opakowuje wyjątki w `TargetInvocationException`. Ta metoda wypisuje właściwy wyjątek i czeka na metody `async` zwracające `Task`.
+`Invoke` opakowuje wyjątki w `TargetInvocationException`. Ta metoda wypisuje właściwy wyjątek i czeka na metody `async` zwracające `Task`.
 
 ```csharp
 using System.Reflection;
@@ -212,9 +210,9 @@ public static object? SafeInvoke(MethodInfo method, object? target, params objec
 
 ---
 
-## rfdelegate
+## Metoda jako delegat, pomiar czasu
 
-**Metoda jako delegat, pomiar czasu.** Zamienia metody statyczne bez parametrów na delegaty `Action` i mierzy ich czas. Metody o innej sygnaturze pomija. Delegat jest dużo szybszy niż `Invoke`.
+Zamienia metody statyczne bez parametrów na delegaty `Action` i mierzy ich czas. Metody o innej sygnaturze pomija. Delegat jest dużo szybszy niż `Invoke`.
 
 Do podmiany: `MyHost`
 

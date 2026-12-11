@@ -2,18 +2,16 @@
 
 [← spis](../README.md)
 
-| Skrót | Do czego |
-|---|---|
-| [`tccraft`](#tccraft) | Zbuduj obiekt z danych z konsoli |
-| [`rfparse`](#rfparse) | Zamień tekst na dowolny typ |
+- [Zbuduj obiekt z danych z konsoli](#zbuduj-obiekt-z-danych-z-konsoli)
+- [Zamień tekst na dowolny typ](#zamień-tekst-na-dowolny-typ)
 
 ---
 
-## tccraft
+## Zbuduj obiekt z danych z konsoli
 
-**Zbuduj obiekt z danych z konsoli.** Tworzy obiekt `T` i wypełnia jego publiczne właściwości. Stringi i typy z `TryParse` czyta z konsoli, a dla pozostałych wywołuje sam siebie przez `MakeGenericMethod`. Błędne dane kończą się `ParseException`, brak konstruktora bezparametrowego `InvalidOperationException`.
+Tworzy obiekt `T` i wypełnia jego publiczne właściwości. Stringi i typy z `TryParse` czyta z konsoli, a dla pozostałych wywołuje sam siebie przez `MakeGenericMethod`. Błędne dane kończą się `ParseException`, brak konstruktora bezparametrowego `InvalidOperationException`.
 
-Wymaga: [`rfparse`](#rfparse)
+Wymaga: [Zamień tekst na dowolny typ](#zamień-tekst-na-dowolny-typ)
 
 ```csharp
 using System.Reflection;
@@ -55,9 +53,9 @@ public static class TypeCrafter
 
 ---
 
-## rfparse
+## Zamień tekst na dowolny typ
 
-**Zamień tekst na dowolny typ.** Zamienia tekst na wartość dowolnego typu: string, enum, nullable i wszystko ze statycznym `TryParse`. Zwraca `false`, gdy tekst jest niepoprawny.
+Zamienia tekst na wartość dowolnego typu: string, enum, nullable i wszystko ze statycznym `TryParse`. Zwraca `false`, gdy tekst jest niepoprawny.
 
 ```csharp
 using System.Reflection;

@@ -2,18 +2,16 @@
 
 [← spis](../README.md)
 
-| Skrót | Do czego |
-|---|---|
-| [`attr`](#attr) | Własny atrybut |
-| [`attrget`](#attrget) | Odczyt atrybutów |
-| [`attrgeneric`](#attrgeneric) | Atrybut generyczny (walidator) |
-| [`attrcaller`](#attrcaller) | Skąd wywołano, treść warunku |
+- [Własny atrybut](#własny-atrybut)
+- [Odczyt atrybutów](#odczyt-atrybutów)
+- [Atrybut generyczny (walidator)](#atrybut-generyczny-walidator)
+- [Skąd wywołano, treść warunku](#skąd-wywołano-treść-warunku)
 
 ---
 
-## attr
+## Własny atrybut
 
-**Własny atrybut.** Deklaracja własnego atrybutu: gdzie można go nałożyć, czy wielokrotnie i czy jest dziedziczony. `name` to parametr pozycyjny, `Description` nazwany.
+Deklaracja własnego atrybutu: gdzie można go nałożyć, czy wielokrotnie i czy jest dziedziczony. `name` to parametr pozycyjny, `Description` nazwany.
 
 Do podmiany: `MyInfoAttribute`
 
@@ -29,9 +27,9 @@ public sealed class MyInfoAttribute(string name) : Attribute
 
 ---
 
-## attrget
+## Odczyt atrybutów
 
-**Odczyt atrybutów.** Sprawdza, czy atrybut jest nałożony, i odczytuje wszystkie jego wystąpienia z typu lub z assembly.
+Sprawdza, czy atrybut jest nałożony, i odczytuje wszystkie jego wystąpienia z typu lub z assembly.
 
 Do podmiany: `TagAttribute`, `Tagged`
 
@@ -45,9 +43,9 @@ IEnumerable<TagAttribute> fromAssembly = Assembly.GetExecutingAssembly().GetCust
 
 ---
 
-## attrgeneric
+## Atrybut generyczny (walidator)
 
-**Atrybut generyczny (walidator).** Atrybut z typem walidatora, np. `[Validator<EmailValidator>]`. `InvalidProperties` zwraca nazwy właściwości, które nie przeszły walidacji.
+Atrybut z typem walidatora, np. `[Validator<EmailValidator>]`. `InvalidProperties` zwraca nazwy właściwości, które nie przeszły walidacji.
 
 Do podmiany: `ValidatorAttribute`, `IValidator`
 
@@ -79,9 +77,9 @@ public static class Validation
 
 ---
 
-## attrcaller
+## Skąd wywołano, treść warunku
 
-**Skąd wywołano, treść warunku.** `Log` sam dostaje nazwę metody, plik i linię wywołania. `Assert` dostaje treść warunku jako tekst. Wartości wstawia kompilator.
+`Log` sam dostaje nazwę metody, plik i linię wywołania. `Assert` dostaje treść warunku jako tekst. Wartości wstawia kompilator.
 
 ```csharp
 using System.Runtime.CompilerServices;

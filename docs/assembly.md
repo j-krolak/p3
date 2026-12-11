@@ -2,19 +2,17 @@
 
 [← spis](../README.md)
 
-| Skrót | Do czego |
-|---|---|
-| [`rfasm`](#rfasm) | Pobierz assembly |
-| [`rfalc`](#rfalc) | Własny AssemblyLoadContext |
-| [`rfplugins`](#rfplugins) | Załaduj pluginy z DLL |
-| [`rfresource`](#rfresource) | Zasób wbudowany w assembly |
-| [`rfresx`](#rfresx) | Tłumaczenia z .resx |
+- [Pobierz assembly](#pobierz-assembly)
+- [Własny AssemblyLoadContext](#własny-assemblyloadcontext)
+- [Załaduj pluginy z DLL](#załaduj-pluginy-z-dll)
+- [Zasób wbudowany w assembly](#zasób-wbudowany-w-assembly)
+- [Tłumaczenia z .resx](#tłumaczenia-z-resx)
 
 ---
 
-## rfasm
+## Pobierz assembly
 
-**Pobierz assembly.** Różne sposoby zdobycia `Assembly` i wypisanie jego publicznych typów.
+Różne sposoby zdobycia `Assembly` i wypisanie jego publicznych typów.
 
 ```csharp
 using System.Reflection;
@@ -30,9 +28,9 @@ foreach (Type type in fromFile.GetExportedTypes())
 
 ---
 
-## rfalc
+## Własny AssemblyLoadContext
 
-**Własny AssemblyLoadContext.** Kontekst do ładowania pluginów, który można zwolnić przez `Unload`. Zależności szuka obok DLL pluginu. Nazwy z `shared` bierze z kontekstu domyślnego, żeby host i plugin widziały ten sam interfejs.
+Kontekst do ładowania pluginów, który można zwolnić przez `Unload`. Zależności szuka obok DLL pluginu. Nazwy z `shared` bierze z kontekstu domyślnego, żeby host i plugin widziały ten sam interfejs.
 
 Do podmiany: `PluginLoadContext`
 
@@ -64,11 +62,11 @@ public sealed class PluginLoadContext : AssemblyLoadContext
 
 ---
 
-## rfplugins
+## Załaduj pluginy z DLL
 
-**Załaduj pluginy z DLL.** Dla każdej ścieżki z `args` ładuje DLL, tworzy klasy implementujące interfejs i wywołuje je. Brakujące pliki pomija.
+Dla każdej ścieżki z `args` ładuje DLL, tworzy klasy implementujące interfejs i wywołuje je. Brakujące pliki pomija.
 
-Wymaga: [`rfalc`](#rfalc)
+Wymaga: [Własny AssemblyLoadContext](#własny-assemblyloadcontext)
 
 Do podmiany: `IPlugin`
 
@@ -103,9 +101,9 @@ foreach (string arg in args)
 
 ---
 
-## rfresource
+## Zasób wbudowany w assembly
 
-**Zasób wbudowany w assembly.** Czyta plik wbudowany w assembly. Szuka po końcówce nazwy, więc nie trzeba znać przestrzeni nazw.
+Czyta plik wbudowany w assembly. Szuka po końcówce nazwy, więc nie trzeba znać przestrzeni nazw.
 
 Do podmiany: `lorem`
 
@@ -121,9 +119,9 @@ string content = reader.ReadToEnd();
 
 ---
 
-## rfresx
+## Tłumaczenia z .resx
 
-**Tłumaczenia z .resx.** Pobiera teksty w wybranym języku z plików `Resources.resx`, `Resources.pl.resx` itd.
+Pobiera teksty w wybranym języku z plików `Resources.resx`, `Resources.pl.resx` itd.
 
 Do podmiany: `MyApp`
 
